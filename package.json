@@ -1,0 +1,41 @@
+{
+  "name": "@aperturesyndicate/redis-leader-lock",
+  "version": "0.1.0",
+  "description": "Run a job on exactly one of many replicas: a Redis lock with owner-checked release and optional renewal.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["redis", "lock", "leader-election", "cron", "distributed-lock", "ioredis"],
+  "license": "MIT",
+  "author": "APERTURESyndicate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/APERTURESyndicate/redis-leader-lock.git"
+  },
+  "homepage": "https://github.com/APERTURESyndicate/redis-leader-lock#readme",
+  "bugs": {
+    "url": "https://github.com/APERTURESyndicate/redis-leader-lock/issues"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.0.0",
+    "ioredis": "^5.6.0",
+    "typescript": "^5.8.0"
+  }
+}
